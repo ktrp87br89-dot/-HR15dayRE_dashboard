@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PRO Executive Dashboard | 15-Day Evaluation</title>
+  <title>Enterprise BI Dashboard | 15-Day Evaluation</title>
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -14,46 +14,64 @@
   <style>
     :root {
       --sidebar-width: 280px;
-      --bg-color: #f1f5f9;
+      --bg-color: #f8fafc;
       --primary: #0f172a;
-      --secondary: #3b82f6;
+      --secondary: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
       --card-bg: #ffffff;
       --text-main: #1e293b;
       --text-muted: #64748b;
     }
     body { font-family: 'Prompt', sans-serif; background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; }
     
+    /* Sidebar */
     #sidebar { position: fixed; top: 0; left: 0; height: 100vh; width: var(--sidebar-width); background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); color: white; padding: 24px 20px; overflow-y: auto; z-index: 1000; box-shadow: 4px 0 15px rgba(0,0,0,0.05); }
     .filter-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;}
     .form-select, .form-control { background-color: #1e293b; border: 1px solid #334155; color: white; margin-bottom: 20px; border-radius: 8px; font-size: 0.9rem;}
-    .form-select:focus, .form-control:focus { background-color: #0f172a; border-color: var(--secondary); color: white; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);}
+    .form-select:focus, .form-control:focus { background-color: #0f172a; border-color: var(--secondary); color: white; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);}
     
     #main-content { margin-left: var(--sidebar-width); padding: 30px 40px; transition: all 0.3s; }
     
-    .kpi-card { background: var(--card-bg); border-radius: 16px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; transition: transform 0.2s; }
+    /* KPI Cards */
+    .kpi-card { background: var(--card-bg); border-radius: 16px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; display: flex; align-items: flex-start; justify-content: space-between; transition: transform 0.2s; position: relative; overflow: hidden;}
     .kpi-card:hover { transform: translateY(-3px); }
     .kpi-info h6 { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
-    .kpi-info h2 { color: var(--primary); font-size: 1.8rem; font-weight: 700; margin-bottom: 0; }
+    .kpi-info h2 { color: var(--primary); font-size: 1.9rem; font-weight: 700; margin-bottom: 0; line-height: 1; }
+    .variance-badge { font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 12px; display: inline-flex; align-items: center; margin-top: 8px; }
+    .variance-up { background-color: #d1fae5; color: #059669; }
+    .variance-down { background-color: #fee2e2; color: #dc2626; }
+    .variance-neutral { background-color: #f1f5f9; color: #64748b; }
+    
     .kpi-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
     .icon-blue { background: #dbeafe; color: #2563eb; } .icon-green { background: #d1fae5; color: #059669; } .icon-yellow { background: #fef3c7; color: #d97706; } .icon-red { background: #fee2e2; color: #dc2626; }
 
-    .stat-card { background: var(--card-bg); border-radius: 16px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0; height: 100%; }
+    /* Chart Cards */
+    .stat-card { background: var(--card-bg); border-radius: 16px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; height: 100%; }
     .stat-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-bottom: 20px; display: flex; align-items: center;}
     
+    /* Prescriptive AI Box */
     .ai-box { background: linear-gradient(to right bottom, #ffffff, #f8fafc); border: 1px solid #e2e8f0; border-top: 4px solid var(--secondary); border-radius: 12px; padding: 24px; font-size: 0.95rem; line-height: 1.7; color: #334155; }
-    .ai-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 15px; background: #eff6ff; color: #1d4ed8;}
+    .ai-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 15px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;}
     .ai-box h5 { color: var(--primary); font-weight: 700; font-size: 1.1rem; margin-bottom: 15px;}
-    .ai-highlight { background: #fef08a; padding: 0 4px; border-radius: 2px; font-weight: 600; color: #854d0e;}
-    .ai-risk { color: #b91c1c; font-weight: 600; } .ai-strength { color: #15803d; font-weight: 600; }
+    .ai-risk { color: #dc2626; font-weight: 600; } .ai-strength { color: #059669; font-weight: 600; }
+    
+    /* Action Plan List */
+    .action-plan-list { list-style: none; padding-left: 0; margin-top: 15px; }
+    .action-plan-list li { background: #f8fafc; border-left: 3px solid #3b82f6; padding: 10px 15px; margin-bottom: 8px; border-radius: 0 8px 8px 0; font-size: 0.9rem; font-weight: 500;}
+
+    /* Keyword Tags */
+    .keyword-tag { display: inline-block; padding: 5px 12px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 20px; font-size: 0.8rem; font-weight: 600; color: #475569; margin: 0 6px 8px 0; transition: all 0.2s;}
+    .keyword-tag:hover { background: #e2e8f0; transform: scale(1.05); cursor: default;}
+    .tag-positive { border-color: #34d399; background: #ecfdf5; color: #059669;}
+    .tag-negative { border-color: #f87171; background: #fef2f2; color: #dc2626;}
 
     .item-score-row { margin-bottom: 12px; }
     .item-score-text { font-size: 0.85rem; color: #475569; display: flex; justify-content: space-between; margin-bottom: 4px; }
     .progress-thin { height: 6px; border-radius: 10px; background-color: #e2e8f0; }
     
-    .cat-header-score { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
-    .cat-header-max { font-size: 0.8rem; color: #94a3b8; font-weight: 500; }
-    
-    .btn-action { border-radius: 8px; font-weight: 600; padding: 10px 20px; font-size: 0.9rem;}
+    .btn-action { border-radius: 8px; font-weight: 600; padding: 10px 18px; font-size: 0.85rem;}
     .table > :not(caption) > * > * { padding: 12px 16px; }
     .table thead th { background-color: #f8fafc; color: #475569; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border-bottom: 2px solid #e2e8f0;}
     
@@ -64,8 +82,8 @@
 
   <div id="sidebar" class="d-print-none">
     <div class="mb-4 pb-4 border-bottom border-secondary">
-      <h5 class="fw-bold mb-1 text-white"><i class="fa-solid fa-chart-line me-2 text-info"></i>DATA PRO</h5>
-      <div class="text-secondary" style="font-size: 0.8rem;">Executive Analytics Dashboard</div>
+      <h5 class="fw-bold mb-1 text-white"><i class="fa-solid fa-chart-line me-2 text-info"></i>ENTERPRISE BI</h5>
+      <div class="text-secondary" style="font-size: 0.8rem;">Prescriptive Analytics Dashboard</div>
     </div>
 
     <label class="filter-label">กรองตามแผนก / สังกัด</label>
@@ -90,7 +108,7 @@
     <input type="date" id="filterEndDate" class="form-control" onchange="applyFilters()">
 
     <button class="btn btn-primary w-100 mt-2 fw-bold shadow-sm" onclick="fetchData()">
-      <i class="fa-solid fa-sync-alt me-2"></i>อัปเดตข้อมูล (Real-time)
+      <i class="fa-solid fa-sync-alt me-2"></i>ดึงข้อมูลล่าสุด (Sync)
     </button>
   </div>
 
@@ -98,10 +116,11 @@
     
     <div class="d-flex justify-content-between align-items-end mb-4 d-print-none">
       <div>
-        <h3 class="fw-bold text-dark mb-1">ภาพรวมความพร้อมพนักงาน (15 วัน)</h3>
+        <h3 class="fw-bold text-dark mb-1">ผลประเมินความพร้อมและ Onboarding</h3>
         <p class="text-muted mb-0" id="dataCountText">กำลังวิเคราะห์ชุดข้อมูล...</p>
       </div>
       <div class="d-flex gap-2">
+        <button class="btn btn-outline-success btn-action bg-white" onclick="exportCSV()"><i class="fa-solid fa-file-csv me-2"></i>Export CSV</button>
         <button class="btn btn-outline-danger btn-action bg-white" onclick="exportPDF()"><i class="fa-solid fa-file-pdf me-2"></i>Export PDF</button>
         <button class="btn btn-outline-secondary btn-action bg-white" onclick="window.print()"><i class="fa-solid fa-print me-2"></i>Print</button>
       </div>
@@ -112,59 +131,72 @@
       <div class="row g-3 mb-4">
         <div class="col-md-3 col-sm-6">
           <div class="kpi-card">
-            <div class="kpi-info"><h6>ผู้ตอบประเมินทั้งหมด</h6><h2 id="kpiTotal">0</h2></div>
+            <div>
+              <div class="kpi-info"><h6>ผู้ตอบประเมิน</h6><h2 id="kpiTotal">0</h2></div>
+              <div id="kpiTotalVariance"></div>
+            </div>
             <div class="kpi-icon icon-blue"><i class="fa-solid fa-users"></i></div>
           </div>
         </div>
         <div class="col-md-3 col-sm-6">
           <div class="kpi-card">
-            <div class="kpi-info"><h6>คะแนนเฉลี่ยรวม (เต็ม 4)</h6><h2 id="kpiAvg">0.00</h2></div>
+            <div>
+              <div class="kpi-info"><h6>คะแนนเฉลี่ยรวม</h6><h2 id="kpiAvg">0.00</h2></div>
+              <div id="kpiAvgVariance"></div>
+            </div>
             <div class="kpi-icon icon-green"><i class="fa-solid fa-star"></i></div>
           </div>
         </div>
         <div class="col-md-3 col-sm-6">
           <div class="kpi-card">
-            <div class="kpi-info"><h6>หมวดที่ทำได้ดีที่สุด</h6><h2 id="kpiBest" style="font-size:1.1rem; margin-top:8px;">-</h2></div>
+            <div>
+              <div class="kpi-info"><h6>หมวดที่ทำได้ดีที่สุด</h6><h2 id="kpiBest" style="font-size:1.1rem; margin-top:8px;">-</h2></div>
+              <div id="kpiBestScore" class="text-muted" style="font-size:0.8rem; margin-top:4px;"></div>
+            </div>
             <div class="kpi-icon icon-yellow"><i class="fa-solid fa-trophy"></i></div>
           </div>
         </div>
         <div class="col-md-3 col-sm-6">
           <div class="kpi-card border-danger border-opacity-25">
-            <div class="kpi-info"><h6>หมวดที่ต้องเฝ้าระวัง</h6><h2 id="kpiWorst" style="font-size:1.1rem; margin-top:8px;" class="text-danger">-</h2></div>
+            <div>
+              <div class="kpi-info"><h6>หมวดคอขวด (Bottleneck)</h6><h2 id="kpiWorst" style="font-size:1.1rem; margin-top:8px;" class="text-danger">-</h2></div>
+              <div id="kpiWorstScore" class="text-muted" style="font-size:0.8rem; margin-top:4px;"></div>
+            </div>
             <div class="kpi-icon icon-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
           </div>
         </div>
       </div>
 
       <div class="row g-4 mb-4">
-        <div class="col-lg-4">
-          <div class="stat-card">
-            <h5 class="stat-title"><i class="fa-solid fa-chart-pie me-2 text-secondary"></i>สัดส่วนความพึงพอใจ</h5>
-            <div style="height: 250px; position: relative;"><canvas id="donutChart"></canvas></div>
-          </div>
-        </div>
-        <div class="col-lg-8">
-          <div class="stat-card">
-            <h5 class="stat-title"><i class="fa-solid fa-chart-line me-2 text-secondary"></i>แนวโน้มคะแนนเฉลี่ย (Timeline)</h5>
-            <div style="height: 250px;"><canvas id="trendChart"></canvas></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="row g-4 mb-4">
-        <div class="col-lg-5">
-          <div class="stat-card">
-            <h5 class="stat-title">
-              <i class="fa-solid fa-spider me-2 text-secondary"></i>กระจายตัวรายหมวดหมู่
-            </h5>
-            <p class="text-muted" style="font-size: 0.8rem; margin-top: -15px;"><span style="color: rgba(239, 68, 68, 0.8);">-- เส้นประสีแดง</span> คือเกณฑ์เป้าหมายขั้นต่ำ (KPI: 3.00)</p>
-            <div style="height: 280px;"><canvas id="radarChart"></canvas></div>
-          </div>
-        </div>
         <div class="col-lg-7">
           <div class="stat-card p-0" style="border: none; box-shadow: none; background: transparent;">
             <div class="ai-box" id="aiSummaryBox" style="height: 100%;">
-              <div class="text-center text-muted mt-5 py-5"><div class="spinner-border text-primary"></div><br><br>AI กำลังประมวลผลข้อมูลเชิงลึก...</div>
+              <div class="text-center text-muted mt-5 py-5"><div class="spinner-border text-primary"></div><br><br>AI กำลังประมวลผลแผนปฏิบัติการ (Action Plan)...</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="stat-card">
+            <h5 class="stat-title"><i class="fa-solid fa-spider me-2 text-secondary"></i>Company Benchmark (Radar)</h5>
+            <p class="text-muted" style="font-size: 0.8rem; margin-top: -15px;"><span style="color: rgba(239, 68, 68, 0.8);">-- เส้นประ</span> คือค่าเฉลี่ยของบริษัทรวมทั้งหมด</p>
+            <div style="height: 280px;"><canvas id="radarChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="stat-card">
+            <h5 class="stat-title"><i class="fa-solid fa-chart-line me-2 text-secondary"></i>แนวโน้มคะแนนเฉลี่ย (Trend Analysis)</h5>
+            <div style="height: 220px;"><canvas id="trendChart"></canvas></div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="stat-card">
+            <h5 class="stat-title"><i class="fa-solid fa-tags me-2 text-secondary"></i>Smart Text Analytics</h5>
+            <p class="text-muted" style="font-size: 0.8rem; margin-top: -15px;">คีย์เวิร์ดที่ถูกพูดถึงในข้อเสนอแนะบ่อยที่สุด</p>
+            <div id="keywordCloud" class="mt-3">
+              <div class="text-center text-muted mt-4"><div class="spinner-border spinner-border-sm me-2"></div> สกัดคีย์เวิร์ด...</div>
             </div>
           </div>
         </div>
@@ -173,9 +205,9 @@
       <div class="row g-4 mb-4">
         <div class="col-12">
           <div class="stat-card">
-            <h5 class="stat-title"><i class="fa-solid fa-list-check me-2 text-primary"></i>คะแนนเฉลี่ยหมวดหมู่ & เจาะลึกรายข้อ (Item Analysis)</h5>
+            <h5 class="stat-title"><i class="fa-solid fa-list-check me-2 text-primary"></i>เจาะลึกคะแนนความพึงพอใจรายข้อ (Itemized Breakdown)</h5>
             <div class="row" id="itemAnalysisContainer">
-              <div class="text-center text-muted"><div class="spinner-border spinner-border-sm me-2"></div> กำลังคำนวณคะแนนรายข้อ...</div>
+              <div class="text-center text-muted"><div class="spinner-border spinner-border-sm me-2"></div> กำลังคำนวณ...</div>
             </div>
           </div>
         </div>
@@ -184,7 +216,7 @@
       <div class="row g-4 mb-4">
         <div class="col-12">
           <div class="stat-card">
-            <h5 class="stat-title"><i class="fa-solid fa-comments me-2 text-secondary"></i>Data Logs: ข้อเสนอแนะเชิงคุณภาพ (Qualitative Data)</h5>
+            <h5 class="stat-title"><i class="fa-solid fa-comments me-2 text-secondary"></i>Data Logs: เสียงจากพนักงาน (Voice of Employee)</h5>
             <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
               <table class="table table-hover align-middle">
                 <thead class="table-light sticky-top">
@@ -207,14 +239,13 @@
     </div> </div>
 
   <script>
+    // --- Data Variables ---
     let rawData = [];
     let filteredData = [];
+    let companyAverages = {}; // เก็บค่าเฉลี่ยรวมของทั้งบริษัทเพื่อทำ Benchmark
     let charts = {};
-    const catNames = { 
-      A: 'A. กระบวนการสรรหา', B: 'B. การฝึกอบรม', C: 'C. การต้อนรับ/ส่งตัว', 
-      D: 'D. หัวหน้างาน', E: 'E. อุปกรณ์/สถานที่', F: 'F. วัฒนธรรมองค์กร' 
-    };
-
+    
+    const catNames = { A: 'A. กระบวนการสรรหา', B: 'B. การฝึกอบรม', C: 'C. การต้อนรับ/ส่งตัว', D: 'D. หัวหน้างาน', E: 'E. อุปกรณ์/สถานที่', F: 'F. วัฒนธรรมองค์กร' };
     const questionLabels = {
       A: ['1. กระบวนการคัดเลือกราบรื่น', '2. ระยะเวลาจนถึง Offer เหมาะสม', '3. Job Description ชัดเจน'],
       B: ['1. การปฐมนิเทศ (HR) มีประโยชน์', '5. การอบรมช่วยให้ทำงานได้ดีขึ้น'],
@@ -224,26 +255,44 @@
       F: ['1. พนักงานมี Accountability', '2. พนักงานมีความมืออาชีพ', '3. พนักงานมีความซื่อตรง', '4. การร่วมแรงร่วมใจของทีม']
     };
 
-    // เชื่อมต่อ API ของ Google Apps Script ของคุณโดยตรง!
+    // 🚨 ใส่ API URL ของคุณตรงนี้!
     const API_URL = "https://script.google.com/macros/s/AKfycby534_5R3iyVWKjdl87heMf5B33W-up9G2KvuSS2HtHxPi2_TVHd9xddYSnw7LtjL8s/exec";
 
     window.onload = function() { fetchData(); };
 
     function fetchData() {
       document.getElementById('dataCountText').innerText = "กำลังซิงค์ข้อมูลจากฐานข้อมูลหลัก...";
-      
-      // ใช้ Fetch ดึงข้อมูล JSON จาก Apps Script
       fetch(API_URL)
         .then(response => response.json())
         .then(data => {
           rawData = data;
+          calculateCompanyBenchmark(rawData); // คำนวณมาตรฐานองค์กร
           populateDropdowns();
           applyFilters();
         })
         .catch(error => {
-          alert("Error Syncing Data: ไม่สามารถเชื่อมต่อฐานข้อมูลได้");
           document.getElementById('dataCountText').innerHTML = "<span class='text-danger'>เชื่อมต่อฐานข้อมูลล้มเหลว</span>";
         });
+    }
+
+    // --- 1. Benchmarking Logic ---
+    function calculateCompanyBenchmark(data) {
+      let catScores = { A:0, B:0, C:0, D:0, E:0, F:0 }, catCounts = { A:0, B:0, C:0, D:0, E:0, F:0 };
+      let totalSum = 0, totalCount = 0;
+      data.forEach(row => {
+        ['A','B','C','D','E','F'].forEach(cat => {
+          row.scores[cat].forEach(score => {
+            if(!isNaN(score) && score > 0) {
+              catScores[cat] += score; catCounts[cat]++;
+              totalSum += score; totalCount++;
+            }
+          });
+        });
+      });
+      ['A','B','C','D','E','F'].forEach(cat => {
+        companyAverages[cat] = catCounts[cat] ? (catScores[cat] / catCounts[cat]).toFixed(2) : 0;
+      });
+      companyAverages.overall = totalCount ? (totalSum / totalCount).toFixed(2) : 0;
     }
 
     function populateDropdowns() {
@@ -287,7 +336,8 @@
         return match;
       });
 
-      document.getElementById('dataCountText').innerHTML = `ดึงข้อมูลสำเร็จ: <strong class="text-primary">${filteredData.length}</strong> Records`;
+      let filterText = filteredData.length === rawData.length ? "ข้อมูลทั้งองค์กร" : "ข้อมูลตามตัวกรอง";
+      document.getElementById('dataCountText').innerHTML = `แสดงผล ${filterText}: <strong class="text-primary">${filteredData.length}</strong> Records`;
       updateDashboard();
     }
 
@@ -299,12 +349,10 @@
         return;
       }
 
-      let totalResponses = filteredData.length;
       let scoreDistribution = { excellent:0, good:0, poor:0, critical:0 }; 
       let catScores = { A:0, B:0, C:0, D:0, E:0, F:0 }, catCounts = { A:0, B:0, C:0, D:0, E:0, F:0 };
       let timelineData = {};
       let totalSum = 0, totalCount = 0;
-
       let qScores = { A:[0,0,0], B:[0,0], C:[0,0,0], D:[0,0,0], E:[0,0,0], F:[0,0,0,0] };
       let qCounts = { A:[0,0,0], B:[0,0], C:[0,0,0], D:[0,0,0], E:[0,0,0], F:[0,0,0,0] };
 
@@ -321,22 +369,16 @@
               catScores[cat] += score; catCounts[cat]++;
               totalSum += score; totalCount++;
               rowDailySum += score; rowDailyCount++;
-              
               if(score === 4) scoreDistribution.excellent++;
               else if(score === 3) scoreDistribution.good++;
               else if(score === 2) scoreDistribution.poor++;
               else if(score === 1) scoreDistribution.critical++;
-              
-              qScores[cat][index] += score;
-              qCounts[cat][index]++;
+              qScores[cat][index] += score; qCounts[cat][index]++;
             }
           });
         });
 
-        if(rowDailyCount > 0) {
-          timelineData[dateStr].sum += (rowDailySum / rowDailyCount);
-          timelineData[dateStr].count++;
-        }
+        if(rowDailyCount > 0) { timelineData[dateStr].sum += (rowDailySum / rowDailyCount); timelineData[dateStr].count++; }
       });
 
       let catAvg = {}, maxCatScore = 0, minCatScore = 5, bestCat = '', worstCat = '';
@@ -346,34 +388,62 @@
         if(numAvg > maxCatScore) { maxCatScore = numAvg; bestCat = catNames[cat]; }
         if(numAvg > 0 && numAvg < minCatScore) { minCatScore = numAvg; worstCat = catNames[cat]; }
       });
-      let overallAvg = totalCount ? (totalSum / totalCount).toFixed(2) : "0.00";
+      let overallAvg = totalCount ? (totalSum / totalCount).toFixed(2) : 0.00;
 
-      document.getElementById('kpiTotal').innerText = totalResponses;
+      // Update KPIs & Variances
+      document.getElementById('kpiTotal').innerText = filteredData.length;
       document.getElementById('kpiAvg').innerText = overallAvg;
       document.getElementById('kpiBest').innerText = bestCat.split(' ')[0]; 
+      document.getElementById('kpiBestScore').innerText = `Score: ${maxCatScore.toFixed(2)}`; 
       document.getElementById('kpiWorst').innerText = worstCat.split(' ')[0];
+      document.getElementById('kpiWorstScore').innerText = `Score: ${minCatScore.toFixed(2)}`;
 
-      renderDonutChart(scoreDistribution);
+      // Calculate Variance vs Company
+      let totalPercent = ((filteredData.length / rawData.length) * 100).toFixed(0);
+      document.getElementById('kpiTotalVariance').innerHTML = `<span class="variance-badge variance-neutral">${totalPercent}% ของทั้งบริษัท</span>`;
+      
+      let avgVariance = (overallAvg - companyAverages.overall).toFixed(2);
+      if(avgVariance > 0) document.getElementById('kpiAvgVariance').innerHTML = `<span class="variance-badge variance-up"><i class="fa-solid fa-arrow-up me-1"></i>${avgVariance} vs รวม</span>`;
+      else if(avgVariance < 0) document.getElementById('kpiAvgVariance').innerHTML = `<span class="variance-badge variance-down"><i class="fa-solid fa-arrow-down me-1"></i>${Math.abs(avgVariance)} vs รวม</span>`;
+      else document.getElementById('kpiAvgVariance').innerHTML = `<span class="variance-badge variance-neutral">เท่ากับค่าเฉลี่ยรวม</span>`;
+
       renderTrendChart(timelineData);
-      renderRadarChart(Object.values(catNames), Object.values(catAvg));
+      renderRadarBenchmarkChart(Object.values(catNames), Object.values(catAvg), Object.values(companyAverages).slice(0,6));
       renderTable();
+      renderKeywordAnalytics();
       
       let itemInsights = renderItemAnalysis(qScores, qCounts, catAvg);
       
-      generatePROAISummary(overallAvg, maxCatScore, bestCat, minCatScore, worstCat, scoreDistribution, itemInsights);
+      // 2. Prescriptive AI Generation
+      generatePrescriptiveAI(overallAvg, maxCatScore, bestCat, minCatScore, worstCat, scoreDistribution, itemInsights, avgVariance);
     }
 
-    function renderDonutChart(dist) {
-      const ctx = document.getElementById('donutChart').getContext('2d');
-      if(charts.donut) charts.donut.destroy();
-      charts.donut = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: ['ดีเยี่ยม (4)', 'ดี (3)', 'พอใช้ (2)', 'ปรับปรุง (1)'],
-          datasets: [{ data: [dist.excellent, dist.good, dist.poor, dist.critical], backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'], borderWidth: 0, hoverOffset: 4 }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: {font: {family: 'Prompt', size: 11}} } }, cutout: '70%' }
+    // --- 3. Text Analytics (Keyword Extraction) ---
+    function renderKeywordAnalytics() {
+      let textArray = filteredData.map(d => d.suggestion).filter(s => s && s !== '-').join(" ");
+      if(textArray.trim() === "") {
+        document.getElementById('keywordCloud').innerHTML = '<span class="text-muted">ไม่มีข้อเสนอแนะให้วิเคราะห์</span>';
+        return;
+      }
+      
+      // Keywords Dictionary (ปรับแต่งได้)
+      const keywordDict = {
+        positive: ['ดี', 'ขอบคุณ', 'ราบรื่น', 'ชัดเจน', 'เข้าใจง่าย', 'เยี่ยม', 'ประทับใจ', 'ช่วยเหลือ', 'อบอุ่น'],
+        negative: ['ช้า', 'ไม่ชัดเจน', 'ไม่พร้อม', 'ระบบ', 'อุปกรณ์', 'รอ', 'นาน', 'สับสน', 'ยาก']
+      };
+      
+      let tagsHTML = '';
+      let foundTags = 0;
+      
+      keywordDict.positive.forEach(kw => {
+        if(textArray.includes(kw)) { tagsHTML += `<span class="keyword-tag tag-positive"><i class="fa-solid fa-plus me-1"></i>${kw}</span>`; foundTags++; }
       });
+      keywordDict.negative.forEach(kw => {
+        if(textArray.includes(kw)) { tagsHTML += `<span class="keyword-tag tag-negative"><i class="fa-solid fa-minus me-1"></i>${kw}</span>`; foundTags++; }
+      });
+      
+      if(foundTags === 0) tagsHTML = '<span class="keyword-tag">ความคิดเห็นทั่วไป</span>';
+      document.getElementById('keywordCloud').innerHTML = tagsHTML;
     }
 
     function renderTrendChart(timelineData) {
@@ -383,12 +453,13 @@
       const data = labels.map(date => (timelineData[date].sum / timelineData[date].count).toFixed(2));
       charts.trend = new Chart(ctx, {
         type: 'line',
-        data: { labels: labels, datasets: [{ label: 'คะแนนเฉลี่ยรายวัน', data: data, borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', borderWidth: 3, pointBackgroundColor: '#ffffff', pointBorderColor: '#3b82f6', pointBorderWidth: 2, pointRadius: 4, fill: true, tension: 0.3 }] },
+        data: { labels: labels, datasets: [{ label: 'คะแนนเฉลี่ย', data: data, borderColor: '#2563eb', backgroundColor: 'rgba(37, 99, 235, 0.1)', borderWidth: 3, pointBackgroundColor: '#ffffff', pointBorderColor: '#2563eb', pointBorderWidth: 2, pointRadius: 4, fill: true, tension: 0.3 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 1, max: 4 } } }
       });
     }
 
-    function renderRadarChart(labels, data) {
+    // อัปเกรด: Radar Chart เทียบข้อมูล Filtered กับ Company Average
+    function renderRadarBenchmarkChart(labels, filterData, companyData) {
       const ctx = document.getElementById('radarChart').getContext('2d');
       if(charts.radar) charts.radar.destroy();
       charts.radar = new Chart(ctx, {
@@ -396,11 +467,11 @@
         data: { 
           labels: labels, 
           datasets: [
-            { label: 'คะแนนจริง', data: data, backgroundColor: 'rgba(59, 130, 246, 0.25)', borderColor: '#3b82f6', borderWidth: 2, pointBackgroundColor: '#1e40af' },
-            { label: 'เป้าหมายมาตรฐาน (KPI 3.00)', data: [3, 3, 3, 3, 3, 3], backgroundColor: 'transparent', borderColor: 'rgba(239, 68, 68, 0.6)', borderWidth: 2, borderDash: [5, 5], pointRadius: 0 }
+            { label: 'กลุ่มที่เลือก (Filtered)', data: filterData, backgroundColor: 'rgba(37, 99, 235, 0.25)', borderColor: '#2563eb', borderWidth: 2, pointBackgroundColor: '#1e40af' },
+            { label: 'ค่าเฉลี่ยองค์กร (Company Avg)', data: companyData, backgroundColor: 'transparent', borderColor: 'rgba(239, 68, 68, 0.5)', borderWidth: 2, borderDash: [5, 5], pointRadius: 2, pointBackgroundColor: '#ef4444' }
           ] 
         },
-        options: { responsive: true, maintainAspectRatio: false, scales: { r: { suggestedMin: 1, suggestedMax: 4, ticks: {stepSize: 1} } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: {position: 'bottom'} }, scales: { r: { suggestedMin: 1, suggestedMax: 4, ticks: {stepSize: 1} } } }
       });
     }
 
@@ -481,44 +552,104 @@
       if(count === 0) tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">ไม่พบข้อมูลในเงื่อนไขนี้</td></tr>';
     }
 
-    function generatePROAISummary(overallAvg, maxScore, bestCat, minScore, worstCat, dist, itemInsights) {
+    // --- 2. Prescriptive AI (Action Plan Generator) ---
+    function generatePrescriptiveAI(overallAvg, maxScore, bestCat, minScore, worstCat, dist, itemInsights, avgVariance) {
       let totalAnswers = dist.excellent + dist.good + dist.poor + dist.critical;
-      let positiveRatio = totalAnswers > 0 ? (((dist.excellent + dist.good) / totalAnswers) * 100).toFixed(0) : 0;
       let negativeRatio = totalAnswers > 0 ? (((dist.poor + dist.critical) / totalAnswers) * 100).toFixed(0) : 0;
-
-      let statusWord = overallAvg >= 3.5 ? "ระดับดีเยี่ยม (Outstanding)" : overallAvg >= 3.0 ? "ระดับมาตรฐาน (Standard)" : "ระดับที่ต้องเฝ้าระวัง (At Risk)";
       
-      let aiAnalysis = "";
-      if (negativeRatio >= 15) {
-        aiAnalysis = `ตรวจพบสัดส่วนความไม่พึงพอใจสูงถึง ${negativeRatio}% ชี้ให้เห็นว่ามีปัญหาเชิงโครงสร้างที่ซ่อนอยู่ ควรเร่งทำ <span class="ai-highlight">Root Cause Analysis</span> ในกลุ่มคำถามที่ได้คะแนนต่ำโดยด่วน`;
-      } else if (overallAvg >= 3.5) {
-        aiAnalysis = `โมเมนตัมโดยรวมอยู่ในเกณฑ์บวกมาก (${positiveRatio}% ให้คะแนนเชิงบวก) ควรนำแนวทางปฏิบัติในปัจจุบันไปจัดทำเป็น <span class="ai-highlight">Best Practice</span> เพื่อรักษามาตรฐานระยะยาว`;
+      let varianceText = avgVariance > 0 ? `สูงกว่ามาตรฐานองค์กร <span class="text-success fw-bold">+${avgVariance}</span> จุด` : avgVariance < 0 ? `ต่ำกว่ามาตรฐานองค์กร <span class="text-danger fw-bold">${avgVariance}</span> จุด` : "เทียบเท่ามาตรฐานองค์กร";
+
+      // AI Logic สร้าง Action Plan ตามหมวดหมู่ที่คะแนนต่ำสุด
+      let actionPlan = "";
+      if(worstCat.includes('สรรหา')) {
+        actionPlan = "<li>ทบทวนความถูกต้องของ Job Description กับเนื้องานจริง</li><li>ลดขั้นตอนการสัมภาษณ์ให้กระชับขึ้นเพื่อลด Lead Time ในการออก Offer</li>";
+      } else if(worstCat.includes('ฝึกอบรม')) {
+        actionPlan = "<li>อัปเดตเนื้อหาอบรมให้ตรงกับ Pain Point หน้างานปัจจุบัน</li><li>เพิ่ม Session แบบ Workshop ปฏิบัติจริงแทนการนั่งฟังบรรยาย</li>";
+      } else if(worstCat.includes('ต้อนรับ')) {
+        actionPlan = "<li>สร้าง Onboarding Checklist ให้ทีมงานเตรียมพร้อมก่อนพนักงานเริ่มงาน</li><li>มอบหมายระบบ Mentor/Buddy ให้พนักงานใหม่ในสัปดาห์แรก</li>";
+      } else if(worstCat.includes('หัวหน้างาน')) {
+        actionPlan = "<li>จัดอบรม Coaching Skill & Empathy ให้กลุ่มหัวหน้างาน</li><li>กำหนดรอบ 1-on-1 Feedback Session ระหว่างหัวหน้าและลูกน้องทุกสัปดาห์</li>";
+      } else if(worstCat.includes('อุปกรณ์')) {
+        actionPlan = "<li>ประสานงาน IT/Admin ให้ Set up อุปกรณ์+User ให้เสร็จล่วงหน้า 1 วัน</li><li>สำรวจและซ่อมบำรุงสิ่งอำนวยความสะดวกในโซนที่ทำงาน</li>";
       } else {
-        aiAnalysis = `ภาพรวมอยู่ในเกณฑ์ทรงตัว มีโอกาสพัฒนาศักยภาพ (Room for improvement) โดยโฟกัสไปที่ข้อที่ได้คะแนนต่ำที่สุดก่อน เพื่อยกระดับความพึงพอใจโดยรวม`;
+        actionPlan = "<li>จัดกิจกรรม Team Building ย่อยๆ เพื่อละลายพฤติกรรม</li><li>สื่อสาร Core Value องค์กรให้ชัดเจนผ่านการทำเป็นตัวอย่างของผู้นำ</li>";
       }
 
       const html = `
-        <span class="ai-badge"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Deep-Dive AI Insights</span>
-        <h5 class="mb-3">บทวิเคราะห์สำหรับผู้บริหาร</h5>
-        <p>จากการประมวลผลข้อมูลชุดนี้ พบว่าดัชนีความพร้อมและประสบการณ์พนักงานใหม่ (Employee Onboarding Index) อยู่ที่ <strong>${overallAvg} / 4.00</strong> จัดอยู่ใน <span class="fw-bold text-primary">${statusWord}</span></p>
+        <span class="ai-badge"><i class="fa-solid fa-bolt me-1"></i> Prescriptive Analytics AI</span>
+        <h5 class="mb-3">บทวิเคราะห์และแผนปฏิบัติการ (Action Plan)</h5>
+        <p>ดัชนีภาพรวมอยู่ที่ <strong>${overallAvg} / 4.00</strong> (${varianceText}) สัดส่วนคำตอบเชิงลบอยู่ที่ ${negativeRatio}%</p>
         
-        <p class="mb-2">🌟 <strong>Top Strength (จุดแข็งที่สุดรายข้อ):</strong><br>
-        ข้อที่พนักงานประทับใจที่สุดคือ <span class="ai-strength">"${itemInsights.best.name}"</span> (คะแนน ${itemInsights.best.score.toFixed(2)}) ถือเป็นความสำเร็จของหมวด ${catNames[itemInsights.best.cat]}</p>
-        
-        <p class="mb-3">⚠️ <strong>Top Weakness (จุดอ่อนที่สุดที่ต้องแก้ด่วน):</strong><br>
-        กระบวนการที่ได้คะแนนต่ำสุดคือ <span class="ai-risk">"${itemInsights.worst.name}"</span> (คะแนน ${itemInsights.worst.score.toFixed(2)}) <span class="text-decoration-underline text-danger">ฝ่ายบริหารควรเร่งตรวจสอบการทำงานในจุดนี้เป็นลำดับแรก</span></p>
+        <div class="row mt-3 mb-3">
+          <div class="col-md-6 border-end">
+            <small class="text-muted d-block text-uppercase fw-bold">จุดแข็ง (Top Strength)</small>
+            <span class="ai-strength">${itemInsights.best.name}</span><br>
+            <small>คะแนน: ${itemInsights.best.score.toFixed(2)}</small>
+          </div>
+          <div class="col-md-6">
+            <small class="text-muted d-block text-uppercase fw-bold">คอขวด (Top Weakness)</small>
+            <span class="ai-risk">${itemInsights.worst.name}</span><br>
+            <small>คะแนน: ${itemInsights.worst.score.toFixed(2)}</small>
+          </div>
+        </div>
 
-        <div class="p-3 bg-light rounded border border-secondary border-opacity-25 mt-3 text-dark">
-          <strong><i class="fa-solid fa-lightbulb text-warning me-2"></i>AI Strategic Recommendation:</strong><br>
-          ${aiAnalysis}
+        <div class="p-3 bg-white rounded border border-primary border-opacity-25 mt-3 shadow-sm">
+          <strong><i class="fa-solid fa-list-check text-primary me-2"></i>AI Recommended Action Plan:</strong>
+          <p class="text-muted mb-0" style="font-size: 0.8rem;">จากปัญหาในหมวด "${worstCat}" AI ขอเสนอแนวทางแก้ไขด่วนดังนี้:</p>
+          <ul class="action-plan-list">
+            ${actionPlan}
+            <li>เรียกประชุมกลุ่มย่อย (Focus Group) กับพนักงานที่ให้คะแนนต่ำกว่า 2.0 เพื่อเจาะลึกปัญหา</li>
+          </ul>
         </div>
       `;
       document.getElementById('aiSummaryBox').innerHTML = html;
     }
 
+    // --- 4. Export to CSV (Raw Data) ---
+    function exportCSV() {
+      if(filteredData.length === 0) return alert("ไม่มีข้อมูลสำหรับ Export");
+      
+      let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; // ใส่ BOM เพื่อรองรับภาษาไทย
+      
+      // Header
+      let headers = ["วันที่", "ชื่อ-นามสกุล", "ตำแหน่ง", "แผนก"];
+      ['A','B','C','D','E','F'].forEach(cat => {
+        questionLabels[cat].forEach(q => headers.push(q.replace(/,/g, " "))); // เอาคอมม่าออกป้องกัน CSV พัง
+      });
+      headers.push("ข้อเสนอแนะ");
+      csvContent += headers.join(",") + "\r\n";
+      
+      // Data Rows
+      filteredData.forEach(row => {
+        let rowData = [];
+        let d = new Date(row.timestamp);
+        rowData.push(isNaN(d.getTime()) ? row.timestamp : d.toLocaleDateString('th-TH'));
+        rowData.push(row.name);
+        rowData.push(row.position);
+        rowData.push(row.department);
+        
+        ['A','B','C','D','E','F'].forEach(cat => {
+          row.scores[cat].forEach(score => rowData.push(score));
+        });
+        
+        let sug = row.suggestion ? row.suggestion.replace(/,/g, " ").replace(/\n/g, " ") : "";
+        rowData.push(`"${sug}"`);
+        
+        csvContent += rowData.join(",") + "\r\n";
+      });
+      
+      var encodedUri = encodeURI(csvContent);
+      var link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "RawData_ประเมินพนักงาน.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
     function exportPDF() {
       const element = document.getElementById('dashboard-export-area');
-      const opt = { margin: 10, filename: 'PRO_Dashboard_DeepDive.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } };
+      const opt = { margin: 10, filename: 'Enterprise_Dashboard.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } };
       html2pdf().set(opt).from(element).save();
     }
   </script>
