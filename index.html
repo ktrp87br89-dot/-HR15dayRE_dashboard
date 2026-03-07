@@ -609,7 +609,7 @@
     function exportCSV() {
       if(filteredData.length === 0) return alert("ไม่มีข้อมูลสำหรับ Export");
       
-      let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; // ใส่ BOM เพื่อรองรับภาษาไทย
+      let csvContent = "\uFEFF"; // ใส่ BOM (Byte Order Mark) เพื่อบังคับให้ Excel อ่านเป็น UTF-8 (รองรับภาษาไทย 100%)
       
       // Header
       let headers = ["วันที่", "ชื่อ-นามสกุล", "ตำแหน่ง", "แผนก"];
@@ -638,9 +638,12 @@
         csvContent += rowData.join(",") + "\r\n";
       });
       
-      var encodedUri = encodeURI(csvContent);
-      var link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
+      // อัปเกรด: สร้างไฟล์ผ่าน Blob ปลอดภัยและเสถียรกว่า
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
       link.setAttribute("download", "RawData_ประเมินพนักงาน.csv");
       document.body.appendChild(link);
       link.click();
